@@ -93,7 +93,7 @@ const char compName[25]="LOG.RDK.PWRMGR";
 #define PWRMGRLOG(x, ...) {fprintf(stderr, "PowerMgrLog<%s:%d> ", __FUNCTION__, __LINE__);fprintf(stderr, __VA_ARGS__);}
 #endif
 
-#if defined (_XBB1_SUPPORTED_)
+#if defined (_XBB1_SUPPORTED_) || defined (_CBR2_PRODUCT_REQ_)
 // We need to put this after the ccsp_trace.h above, since it re-defines CHAR
 #include "mta_hal.h"
 #endif
@@ -105,7 +105,7 @@ const char compName[25]="LOG.RDK.PWRMGR";
 // Power Management state structure. This should have PWRMGR_STATE_TOTAL-1 entries
 PWRMGR_PwrStateItem powerStateArr[] = { {PWRMGR_STATE_UNKNOWN, "POWER_TRANS_UNKNOWN", "Unknown"},
                                         {PWRMGR_STATE_AC,   "POWER_TRANS_AC", "AC"},
-#if defined (_XBB1_SUPPORTED_)
+#if defined (_XBB1_SUPPORTED_) || defined (_CBR2_PRODUCT_REQ_)
                                         {PWRMGR_STATE_BATT, "POWER_TRANS_BATTERY", "Battery"},
 #endif
                                         {PWRMGR_STATE_HOT, "POWER_TRANS_HOT", "ThermalHot"},
@@ -125,7 +125,7 @@ static void PwrMgr_SetDefaults()
     // boot up in battery mode are we going to get a later notification that there was a power state change?
     // For now, we will call the mta hal to see what our current power state is.
     gCurPowerState = PWRMGR_STATE_AC;
-#if defined (_XBB1_SUPPORTED_)
+#if defined (_XBB1_SUPPORTED_) || defined (_CBR2_PRODUCT_REQ_)
     char status[DATA_SIZE] = {0};
     int len = 0;
     int halStatus = RETURN_OK;
@@ -203,7 +203,7 @@ static int PwrMgr_StateTranstion(char *cState)
             }
 
             break;
-#if defined (_XBB1_SUPPORTED_)
+#if defined (_XBB1_SUPPORTED_) || defined (_CBR2_PRODUCT_REQ_)
         case PWRMGR_STATE_BATT:
             PWRMGRLOG(INFO, "%s: Power transition requested from %s to %s\n",__FUNCTION__, powerStateArr[gCurPowerState].pwrTransStr, powerStateArr[newState].pwrTransStr);
             // We need to call an RDKB management script to tear down the CCSP components.

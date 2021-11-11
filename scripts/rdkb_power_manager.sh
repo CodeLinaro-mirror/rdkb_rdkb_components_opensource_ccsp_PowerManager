@@ -30,7 +30,7 @@ fi
 
 function usage()
 {
-  if [ "$XBB_SUPPORT" == "true" ]; then
+  if [ "$XBB_SUPPORT" == "true" ] || [ "$MODEL_NUM" = "CGA4332COM" ]; then
   	echo 'Usage : rdkb_power_manager.sh <power mode>'
   	echo '        where <power mode> = POWER_TRANS_AC, POWER_TRANS_BATTERY, POWER_TRANS_HOT, POWER_TRANS_COOLED'
   else
@@ -83,7 +83,7 @@ if [ "$PWRMODE" = "" ]; then
 elif [ "$PWRMODE" == "POWER_TRANS_AC" ]; then
     PwrMgr_StartupComponents
 elif [ "$PWRMODE" == "POWER_TRANS_BATTERY" ]; then
-    if [ "$XBB_SUPPORT" == "true" ]; then
+    if [ "$XBB_SUPPORT" == "true" ] || [ "$MODEL_NUM" = "CGA4332COM" ]; then
     	PwrMgr_TearDownComponents
     else
     	usage

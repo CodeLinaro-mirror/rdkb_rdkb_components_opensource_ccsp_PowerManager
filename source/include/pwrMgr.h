@@ -54,7 +54,7 @@ typedef enum
 {
     PWRMGR_STATE_UNKNOWN = 0,
     PWRMGR_STATE_AC,
-#if defined (_XBB1_SUPPORTED_)
+#if defined (_XBB1_SUPPORTED_) || defined (_CBR2_PRODUCT_REQ_)
     PWRMGR_STATE_BATT,
 #endif
     PWRMGR_STATE_HOT,
