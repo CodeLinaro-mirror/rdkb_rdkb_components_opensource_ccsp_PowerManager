@@ -52,7 +52,11 @@ function PwrMgr_TearDownComponents()
     # Return 0 for Succes, Return 1 for failure.
     systemctl stop harvester.service
     systemctl stop CcspLMLite.service
-    systemctl stop ccspwifiagent.service
+    if [ "$OneWiFiEnabled" == "true" ]; then
+	    systemctl stop onewifi.service
+    else
+	    systemctl stop ccspwifiagent.service
+    fi
     systemctl stop CcspMoca.service
 
     exit 0
@@ -65,7 +69,11 @@ function PwrMgr_StartupComponents()
 
     # Return 0 for Succes, Return 1 for failure.
     systemctl start CcspMoca.service
-    systemctl start ccspwifiagent.service
+    if [ "$OneWiFiEnabled" == "true" ]; then
+            systemctl start onewifi.service
+    else
+            systemctl start ccspwifiagent.service
+    fi
     systemctl start CcspLMLite.service
     systemctl start harvester.service
 
