@@ -29,7 +29,6 @@ ExecStart=/usr/bin/rdkbPowerMgr
 ExecStop=/bin/kill -HUP $(/bin/cat /tmp/.rdkbPowerMgr.pid)
 ExecStop=/bin/rm /tmp/.rdkbPowerMgr.pid
 Restart=always
-StandardOutput=syslog+console
 
 [Install]
 WantedBy=multi-user.target
