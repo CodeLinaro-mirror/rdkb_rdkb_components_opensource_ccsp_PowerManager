@@ -54,6 +54,8 @@ function PwrMgr_TearDownComponents()
     systemctl stop CcspLMLite.service
     if [ "$OneWiFiEnabled" == "true" ]; then
 	    systemctl stop onewifi.service
+            sh /usr/ccsp/wifi/OneWiFi_vap_down.sh &
+            echo "Device in LPM, bringing wifi vaps down" >> $"/rdklogs/logs/wifi_selfheal.txt"
     else
 	    systemctl stop ccspwifiagent.service
     fi
